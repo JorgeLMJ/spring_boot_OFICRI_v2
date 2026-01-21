@@ -179,9 +179,9 @@ public class ReporteServiceImpl implements ReporteService {
             if (a.getCualitativo() != null) {
                 try {
                     double valor = Double.parseDouble(a.getCualitativo());
-                    if (valor < 5) {
+                    if (valor < 1) {
                         bajo++;
-                    } else if (valor <= 10) {
+                    } else if (valor <= 2) {
                         medio++;
                     } else {
                         alto++;
@@ -193,9 +193,9 @@ public class ReporteServiceImpl implements ReporteService {
         }
 
         return Arrays.asList(
-                new ReporteDTO.RangoCualitativoDTO("Bajo (< 5)", bajo),
-                new ReporteDTO.RangoCualitativoDTO("Medio (5-10)", medio),
-                new ReporteDTO.RangoCualitativoDTO("Alto (> 10)", alto)
+                new ReporteDTO.RangoCualitativoDTO("Bajo (< 1)", bajo),
+                new ReporteDTO.RangoCualitativoDTO("Medio (1-2)", medio),
+                new ReporteDTO.RangoCualitativoDTO("Alto (> 2)", alto)
         );
     }
 }
